@@ -1,7 +1,4 @@
 # wushuai.github.io
-
-吴帅的个人主页
-
 线上地址：https://wudgsfd.github.io/wushuai.github.io/
 
 ## 技术栈
