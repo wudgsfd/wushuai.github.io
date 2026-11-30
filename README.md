@@ -1,6 +1,6 @@
 # wushuai.github.io
 
-吴帅的个人主页与文章归档，纯静态站点，无服务端、无数据库。
+吴帅的个人主页
 
 线上地址：https://wudgsfd.github.io/wushuai.github.io/
 
@@ -59,18 +59,4 @@ npm run dev      # http://localhost:4321/wushuai.github.io/
 ```bash
 npm run build     # astro check && astro build，产物在 dist/
 npm run preview
-```
-
-## 部署
-
-推送到 `main` 即触发 `.github/workflows/deploy.yml`：Node 22 → `npm ci` → `npm run build` → 上传 artifact → `actions/deploy-pages`。
-
-仓库的 `Settings → Pages → Source` 必须设为 **GitHub Actions**。设为「Deploy from a branch」的话，GitHub 会用自带的 Jekyll 构建器去解析仓库根目录，而根目录没有 Jekyll 站点，每次推送都会产生一条失败的构建。
-
-站点部署在子路径下，`astro.config.mjs` 里 `base: "/wushuai.github.io"` 与 `build.format: "directory"`、`trailingSlash: "always"` 三者配套使用。若以后改仓库名或绑定独立域名，需要同步修改 `base`、`public/robots.txt` 和 `scripts/generate_og.py` 里的地址。
-
-重新生成默认分享图：
-
-```bash
-python scripts/generate_og.py
 ```
