@@ -117,7 +117,7 @@ git -c http.proxy=http://127.0.0.1:7897 -c https.proxy=http://127.0.0.1:7897 pus
 
 三、**`RPC failed` / `unexpected disconnect`**。加一个请求头绕过去：`-c "http.extraHeader=Expect:"`。这条我已经写进全局配置，正常不用管。
 
-## 一条规矩
+## 总结
 
 改版式之前先 `npm run dev` 看一眼：浏览器打开 `http://localhost:4321/wushuai.github.io/`，注意带上子路径。看着没问题再 commit，比推上去等构建失败了再回滚省事得多。
 
