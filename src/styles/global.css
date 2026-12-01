@@ -975,6 +975,51 @@ main {
   font-size: 14px;
 }
 
+.project-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+.project-toggle h3 { margin: 0; }
+.project-chevron {
+  flex-shrink: 0;
+  color: var(--faint);
+  transition: transform 0.2s ease;
+}
+.project-row.is-open .project-chevron { transform: rotate(180deg); }
+.project-detail {
+  grid-column: 1 / -1;
+  margin-top: 18px;
+  padding-top: 20px;
+  border-top: 1px dashed var(--line);
+}
+.project-detail-text {
+  margin: 0 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+.project-detail-block { margin-bottom: 16px; }
+.project-detail-block:last-child { margin-bottom: 0; }
+.project-detail-label {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.feature-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
 .about-layout {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
