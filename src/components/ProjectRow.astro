@@ -1,5 +1,5 @@
 ---
-import { ArrowUpRight, ChevronDown } from "lucide-astro";
+import { ArrowUpRight, ChevronDown, Github } from "lucide-astro";
 import type { Project } from "../data/projects";
 
 type Props = {
@@ -38,9 +38,23 @@ const hasDetail = Boolean(
       <ul class="tag-list" aria-label="项目关键词">
         {project.tags.map((tag) => <li>{tag}</li>)}
       </ul>
-      <span class="round-arrow is-static" aria-hidden="true">
-        <ArrowUpRight size={18} strokeWidth={1.8} />
-      </span>
+      {project.repo ? (
+        <a
+          class="project-source"
+          href={project.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`在 GitHub 查看 ${project.title} 源码`}
+        >
+          <Github size={15} aria-hidden="true" />
+          <span>GitHub 源码</span>
+          <ArrowUpRight size={14} aria-hidden="true" />
+        </a>
+      ) : (
+        <span class="round-arrow is-static" aria-hidden="true">
+          <ArrowUpRight size={18} strokeWidth={1.8} />
+        </span>
+      )}
     </div>
   </div>
 
@@ -61,6 +75,21 @@ const hasDetail = Boolean(
           <ul class="feature-list">
             {project.features.map((f) => <li>{f}</li>)}
           </ul>
+        </div>
+      )}
+      {project.repo && (
+        <div class="project-detail-source">
+          <a
+            class="project-source"
+            href={project.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`在 GitHub 查看 ${project.title} 源码`}
+          >
+            <Github size={15} aria-hidden="true" />
+            <span>查看 GitHub 仓库</span>
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
         </div>
       )}
     </div>
